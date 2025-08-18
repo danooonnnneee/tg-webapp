@@ -20,9 +20,8 @@ export default function Page() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gray-100 flex flex-col">
-      {/* Контент страницы */}
-      <div className="flex-1 p-4">
+    <div className="app-container">
+      <main className="content">
         {active === "Главная" && (
           <p>Добро пожаловать в наше мини-приложение! 🚀 Здесь будет презентация и быстрые действия.</p>
         )}
@@ -38,23 +37,21 @@ export default function Page() {
         {active === "Контакты" && (
           <p>Контакты: email, Telegram, время работы. 📞</p>
         )}
-      </div>
+      </main>
 
       {/* Нижнее меню */}
-      <nav className="flex justify-around border-t bg-white p-2">
+      <nav className="bottom-nav">
         {SECTIONS.map((sec) => (
           <button
             key={sec.name}
             onClick={() => setActive(sec.name)}
-            className={`flex flex-col items-center text-xs transition ${
-              active === sec.name ? "text-black font-bold" : "text-gray-400"
-            }`}
+            className={`nav-btn ${active === sec.name ? "active" : ""}`}
           >
             {sec.icon}
             <span>{sec.name}</span>
           </button>
         ))}
       </nav>
-    </main>
+    </div>
   );
 }
