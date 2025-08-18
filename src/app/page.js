@@ -1,13 +1,13 @@
-// src/app/page.js
 "use client";
 import { useEffect, useState } from "react";
+import { Home, BookOpen, User, Star, Phone } from "lucide-react";
 
 const SECTIONS = [
-  { name: "Главная", icon: "🏠" },
-  { name: "Курсы", icon: "📚" },
-  { name: "Профиль", icon: "👤" },
-  { name: "Отзывы", icon: "⭐" },
-  { name: "Контакты", icon: "📞" },
+  { name: "Главная", icon: <Home size={20} /> },
+  { name: "Курсы", icon: <BookOpen size={20} /> },
+  { name: "Профиль", icon: <User size={20} /> },
+  { name: "Отзывы", icon: <Star size={20} /> },
+  { name: "Контакты", icon: <Phone size={20} /> },
 ];
 
 export default function Page() {
@@ -21,7 +21,6 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-gray-100 flex flex-col">
-      {/* Контент */}
       <div className="flex-1 p-4">
         {active === "Главная" && (
           <p>Добро пожаловать в наше мини-приложение! 🚀 Здесь будет презентация и быстрые действия.</p>
@@ -41,16 +40,16 @@ export default function Page() {
       </div>
 
       {/* Нижнее меню */}
-      <nav className="grid grid-cols-5 border-t bg-white">
+      <nav className="flex justify-around border-t bg-white p-2">
         {SECTIONS.map((sec) => (
           <button
             key={sec.name}
             onClick={() => setActive(sec.name)}
-            className={`flex flex-col items-center p-2 text-xs sm:text-sm transition ${
-              active === sec.name ? "text-blue-600 font-bold" : "text-gray-400"
+            className={`flex flex-col items-center text-xs transition ${
+              active === sec.name ? "text-black font-bold" : "text-gray-400"
             }`}
           >
-            <span className="text-lg">{sec.icon}</span>
+            {sec.icon}
             <span>{sec.name}</span>
           </button>
         ))}
