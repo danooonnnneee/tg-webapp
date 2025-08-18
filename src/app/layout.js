@@ -1,25 +1,43 @@
-import Link from "next/link";
-import "./globals.css";
+"use client";
+import { useState } from "react";
+import { Home, BookOpen, User, Star, Phone } from "lucide-react";
 
-export const metadata = {
-  title: "TG WebApp",
-  description: "Mini app for Telegram",
-};
+const SECTIONS = [
+  { name: "Главная", icon: <Home size={20} /> },
+  { name: "Курсы", icon: <BookOpen size={20} /> },
+  { name: "Профиль", icon: <User size={20} /> },
+  { name: "Отзывы", icon: <Star size={20} /> },
+  { name: "Контакты", icon: <Phone size={20} /> },
+];
 
 export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body className="flex flex-col h-screen">
-        {/* Основной контент */}
-        <main className="flex-1 p-4">{children}</main>
+  const [active, setActive] = useState("Главная");
 
-        {/* Нижняя навигация */}
-        <nav className="grid grid-cols-5 bg-gray-100 border-t text-center text-sm">
-          <Link href="/" className="p-2 hover:bg-gray-200">🏠 Главная</Link>
-          <Link href="/profile" className="p-2 hover:bg-gray-200">👤 Профиль</Link>
-          <Link href="/courses" className="p-2 hover:bg-gray-200">📚 Курсы</Link>
-          <Link href="/reviews" className="p-2 hover:bg-gray-200">⭐ Отзывы</Link>
-          <Link href="/contacts" className="p-2 hover:bg-gray-200">📞 Контакты</Link>
+  return (
+    <html lang="ru">
+      <body className="bg-gray-100 min-h-screen flex flex-col">
+        <div className="flex-1 p-4">
+          {active === "Главная" && <p>Добро пожаловать 🚀</p>}
+          {active === "Курсы" && <p>Каталог курсов 📚</p>}
+          {active === "Профиль" && <p>Ваш профиль 👤</p>}
+          {active === "Отзывы" && <p>Отзывы 🗣</p>}
+          {active === "Контакты" && <p>Контакты 📞</p>}
+        </div>
+
+        {/* Нижнее меню */}
+        <nav className="flex justify-around border-t bg-white p-2">
+          {SECTIONS.map((sec) => (
+            <button
+              key={sec.name}
+              onClick={() => setActive(sec.name)}
+              className={`flex flex-col items-center text-xs transition ${
+                active === sec.name ? "text-black font-bold" : "text-gray-400"
+              }`}
+            >
+              {sec.icon}
+              <span>{sec.name}</span>
+            </button>
+          ))}
         </nav>
       </body>
     </html>
